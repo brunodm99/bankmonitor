@@ -5,6 +5,7 @@ import com.brunodm99.bankmonitor.banking.EnableBankingClient
 import com.brunodm99.bankmonitor.config.AppConfig
 import com.brunodm99.bankmonitor.config.AppDependencies
 import com.brunodm99.bankmonitor.config.ApplicationDependenciesKey
+import com.brunodm99.bankmonitor.config.configureSecurity
 import com.brunodm99.bankmonitor.database.DatabaseFactory
 import com.brunodm99.bankmonitor.database.DatabaseSchema
 import com.brunodm99.bankmonitor.service.BankSyncService
@@ -51,5 +52,6 @@ fun Application.module() {
     }
 
     install(ContentNegotiation) { json() }
+    configureSecurity()
     configureRouting()
 }

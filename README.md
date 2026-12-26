@@ -62,6 +62,7 @@ DB_PORT=3306
 DB_NAME=bankmonitor
 DB_USER=your_database_user
 DB_PASSWORD=your_database_password
+BANKMONITOR_API_KEY=your_bankmonitor_api_key
 ```
 
 Configure the following environment variables for Enable Banking:

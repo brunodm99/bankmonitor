@@ -20,6 +20,7 @@ dependencies {
     implementation(ktorLibs.server.contentNegotiation)
     implementation(ktorLibs.server.core)
     implementation(ktorLibs.server.netty)
+    implementation(ktorLibs.server.auth)
     implementation(libs.exposed.core)
     implementation(libs.exposed.r2dbc)
     implementation(libs.logback.classic)

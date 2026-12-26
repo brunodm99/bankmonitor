@@ -22,4 +22,6 @@ object AppConfig {
 
     val enableBankingAppId = get("ENABLE_BANKING_APP_ID")
     val privateKeyPath = get("ENABLE_BANKING_PRIVATE_KEY_PATH")
+
+    val apiKey = get("BANKMONITOR_API_KEY")
 }
