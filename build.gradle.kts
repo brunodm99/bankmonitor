@@ -27,6 +27,7 @@ dependencies {
     implementation(libs.client.core)
     implementation(libs.client.cio)
     implementation(libs.client.content.negotiation)
+    implementation(libs.dotenv)
 
     testImplementation(kotlin("test"))
     testImplementation(ktorLibs.server.testHost)
