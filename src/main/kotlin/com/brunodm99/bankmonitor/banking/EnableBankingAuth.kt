@@ -1,4 +1,4 @@
-package com.brunodm99.bankmomitor.com.brunodm99.bankmonitor.config.banking
+package com.brunodm99.bankmonitor.banking
 
 import java.io.File
 import java.security.KeyFactory

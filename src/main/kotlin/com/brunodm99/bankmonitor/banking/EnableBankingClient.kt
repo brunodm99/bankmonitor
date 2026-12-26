@@ -1,7 +1,7 @@
-package com.brunodm99.bankmomitor.com.brunodm99.bankmonitor.config.banking
+package com.brunodm99.bankmonitor.banking
 
-import com.brunodm99.bankmomitor.com.brunodm99.bankmonitor.config.model.BankSession
-import com.brunodm99.bankmomitor.com.brunodm99.bankmonitor.config.model.TransactionsResponse
+import com.brunodm99.bankmonitor.model.BankSession
+import com.brunodm99.bankmonitor.model.TransactionsResponse
 import io.ktor.client.HttpClient
 import io.ktor.client.request.bearerAuth
 import io.ktor.client.request.get

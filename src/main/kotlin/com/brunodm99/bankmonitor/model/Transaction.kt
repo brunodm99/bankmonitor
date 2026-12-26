@@ -1,4 +1,4 @@
-package com.brunodm99.bankmomitor.com.brunodm99.bankmonitor.config.model
+package com.brunodm99.bankmonitor.model
 
 import kotlinx.serialization.Serializable
 

@@ -1,9 +1,8 @@
-package com.brunodm99.bankmomitor
-
-import com.brunodm99.bankmomitor.com.brunodm99.bankmonitor.config.AppConfig
-import com.brunodm99.bankmomitor.com.brunodm99.bankmonitor.config.banking.EnableBankingAuth
-import com.brunodm99.bankmomitor.com.brunodm99.bankmonitor.config.banking.EnableBankingClient
-import com.brunodm99.bankmomitor.com.brunodm99.bankmonitor.config.model.BankSessionManager
+import com.brunodm99.bankmonitor.config.AppConfig
+import com.brunodm99.bankmonitor.banking.EnableBankingAuth
+import com.brunodm99.bankmonitor.banking.EnableBankingClient
+import com.brunodm99.bankmonitor.model.BankSessionManager
+import com.brunodm99.bankmonitor.repository.TransactionRepository
 import io.ktor.client.HttpClient
 import io.ktor.client.engine.cio.CIO
 import kotlinx.serialization.json.Json
@@ -55,6 +54,21 @@ suspend fun main() {
             newSession
         }
 
+        println("Consultando movimientos...")
+        val response = banking.getTransactions(session.accountUid)
+        val inserted = TransactionRepository.saveAll(session.accountUid, response.transactions)
+
+        println("Movimientos recibidos: ${response.transactions.size}")
+        println("Movimientos nuevos: $inserted")
+
+        println("Leyendo de la base de datos")
+        val received = TransactionRepository.findAll(session.accountUid)
+
+        received.take(5).forEach { transaction ->
+            println("Fecha: ${transaction.bookingDate}")
+            println("Concepto: ${transaction.description}")
+            println("Importe: ${transaction.amount} ${transaction.currency}")
+        }
 
     }
 

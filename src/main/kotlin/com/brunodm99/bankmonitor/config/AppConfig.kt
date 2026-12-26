@@ -1,4 +1,4 @@
-package com.brunodm99.bankmomitor.com.brunodm99.bankmonitor.config
+package com.brunodm99.bankmonitor.config
 
 import io.github.cdimascio.dotenv.dotenv
 
