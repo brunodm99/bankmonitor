@@ -1,0 +1,12 @@
+# Environment variables
+project.env
+.env
+.env.*
+
+# IntelliJ
+.idea/
+*.iml
+
+# Gradle
+.gradle/
+build/

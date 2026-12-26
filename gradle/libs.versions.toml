@@ -1,0 +1,19 @@
+[versions]
+exposed = "1.6.2"
+mysql = "26.10.0"
+kotlin = "2.4.20"
+logback = "1.6.6"
+ktorClient = "3.6.3"
+
+[libraries]
+exposed-core = { module = "org.jetbrains.exposed:exposed-core", version.ref = "exposed" }
+exposed-r2dbc = { module = "org.jetbrains.exposed:exposed-r2dbc", version.ref = "exposed" }
+mysql = { module = "com.mysql:mysql-connector-j", version.ref = "mysql"}
+logback-classic = { module = "ch.qos.logback:logback-classic", version.ref = "logback" }
+client-core = { module = "io.ktor:ktor-client-core", version.ref = "ktorClient" }
+client-cio = { module = "io.ktor:ktor-client-cio", version.ref = "ktorClient" }
+client-content-negotiation = { module = "io.ktor:ktor-client-content-negotiation", version.ref = "ktorClient" }
+
+[plugins]
+kotlin-jvm = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlin" }
+kotlin-serialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin" }
