@@ -6,7 +6,9 @@ import com.brunodm99.bankmonitor.repository.TransactionRepository
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
+import kotlinx.serialization.Serializable
 
+@Serializable
 data class SyncResult(
     val received: Int,
     val inserted: Int,

@@ -4,7 +4,7 @@ plugins {
     alias(libs.plugins.kotlin.serialization)
 }
 
-group = "com.brunodm99.bankmomitor"
+group = "com.brunodm99.bankmonitor"
 version = "1.0.0-SNAPSHOT"
 
 application {
