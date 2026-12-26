@@ -10,3 +10,6 @@ project.env
 # Gradle
 .gradle/
 build/
+
+# EnableBanking Data
+data/
