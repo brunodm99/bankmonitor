@@ -1,7 +1,7 @@
 package com.brunodm99.bankmonitor
 
-import com.brunodm99.bankmonitor.banking.EnableBankingAuth
 import com.brunodm99.bankmonitor.banking.EnableBankingClient
+import com.brunodm99.bankmonitor.banking.EnableBankingTokenProvider
 import com.brunodm99.bankmonitor.config.AppConfig
 import com.brunodm99.bankmonitor.config.AppDependencies
 import com.brunodm99.bankmonitor.config.ApplicationDependenciesKey
@@ -25,7 +25,7 @@ fun Application.module() {
 
     DatabaseSchema.createTables()
 
-    val token = EnableBankingAuth.generateToken(
+    val tokenProvider = EnableBankingTokenProvider(
         AppConfig.enableBankingAppId,
         AppConfig.privateKeyPath
     )
@@ -34,7 +34,7 @@ fun Application.module() {
         expectSuccess = false
     }
 
-    val bankingClient = EnableBankingClient(httpClient, token)
+    val bankingClient = EnableBankingClient(httpClient, tokenProvider)
     val bankSyncService = BankSyncService(bankingClient)
 
     val dependencies = AppDependencies(

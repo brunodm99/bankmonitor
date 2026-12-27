@@ -11,6 +11,8 @@ import kotlin.text.toByteArray
 import kotlin.text.trimIndent
 
 object EnableBankingAuth {
+    const val TOKEN_LIETIME_SECONDS = 3600L
+
     fun generateToken(appId: String, privateKeyPath: String): String {
         val pem = File(privateKeyPath).readText()
 
@@ -33,7 +35,7 @@ object EnableBankingAuth {
         val now = System.currentTimeMillis() / 1000
 
         val payload = """
-            {"is":"enablebanking.com","aud":"api.enablebanking.com","iat":"$now","exp":"${now + 3600}"}
+            {"is":"enablebanking.com","aud":"api.enablebanking.com","iat":"$now","exp":"${now + TOKEN_LIETIME_SECONDS}"}
         """.trimIndent()
 
         val encoder = Base64.getUrlEncoder().withoutPadding()

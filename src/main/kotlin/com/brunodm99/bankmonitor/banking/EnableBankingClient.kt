@@ -26,7 +26,7 @@ private const val BASE_URL = "https://api.enablebanking.com"
 
 class EnableBankingClient(
     private val client: HttpClient,
-    private val token: String
+    private val tokenProvider: EnableBankingTokenProvider
 ) {
     private val json = Json { ignoreUnknownKeys = true }
     private var pendingAuthorizationState: String? = null
@@ -34,7 +34,7 @@ class EnableBankingClient(
     // Comprobar aplicación
     suspend fun getApplication(): String {
         val response = client.get("$BASE_URL/application") {
-            bearerAuth(token)
+            bearerAuth(tokenProvider.getToken())
         }
 
         check(response.status.value == 200) {
@@ -71,7 +71,7 @@ class EnableBankingClient(
         """.trimIndent()
 
         val authResponse = client.post("$BASE_URL/auth"){
-            bearerAuth(token)
+            bearerAuth(tokenProvider.getToken())
             contentType(ContentType.Application.Json)
             setBody(requestBody)
         }
@@ -86,7 +86,7 @@ class EnableBankingClient(
     // Crear sesión bancaria
     suspend fun createSession(code: String): BankSession {
         val sessionResponse = client.post("$BASE_URL/sessions") {
-            bearerAuth(token)
+            bearerAuth(tokenProvider.getToken())
             contentType(ContentType.Application.Json)
             setBody(
                 buildJsonObject {
@@ -121,7 +121,7 @@ class EnableBankingClient(
     // Comprobar estado de sesión
     suspend fun isSessionAuthorized(sessionId: String): Boolean {
         val response = client.get("$BASE_URL/sessions/$sessionId"){
-            bearerAuth(token)
+            bearerAuth(tokenProvider.getToken())
         }
         if (response.status.value != 200) return false
 
@@ -133,7 +133,7 @@ class EnableBankingClient(
     // Consultar movimientos
     suspend fun getTransactions(accountUid: String): TransactionsResponse {
         val response = client.get("$BASE_URL/accounts/${accountUid}/transactions") {
-            bearerAuth(token)
+            bearerAuth(tokenProvider.getToken())
         }
 
         check(response.status.value == 200) {
